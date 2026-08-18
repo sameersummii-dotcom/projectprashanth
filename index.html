@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf9ff">
+<title>Prashanth Connect — Interview & Consultation Scheduler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#fbf9ff;--surface:#ffffffd9;--solid:#fff;--ink:#25212d;--muted:#77717f;--line:#ebe6f1;
+ --lav:#8f7cf5;--lav2:#aa9cff;--lavsoft:#eeeaff;--pink:#ffc8df;--blue:#b4e2ff;
+ --mint:#b9f2dc;--yellow:#ffe7a8;--green:#27a978;--red:#d65d77;
+ --shadow:0 18px 55px rgba(64,47,104,.10);--radius:26px;--max:1180px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;background:
+radial-gradient(circle at 4% 0%,#ffc8df55,transparent 27rem),
+radial-gradient(circle at 100% 5%,#b4e2ff55,transparent 30rem),
+radial-gradient(circle at 70% 100%,#b9f2dc4d,transparent 30rem),var(--bg);
+-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}.app{width:min(calc(100% - 24px),var(--max));margin:auto;padding:14px 0 35px}
+.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 15px "Plus Jakarta Sans"}.brandmark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--lav),#bbaeff);box-shadow:0 8px 22px #8f7cf53d}
+.user-pill{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);background:#ffffffb8;border-radius:999px;font-size:12px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:#32b87f;box-shadow:0 0 0 4px #dff8ec}.avatar-mini{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--lavsoft);color:var(--lav);font-weight:800;font-size:10px}
+.card{background:var(--surface);border:1px solid #ffffffea;border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.hero{position:relative;overflow:hidden;padding:28px;border-radius:var(--radius);background:linear-gradient(120deg,#f0edff,#fff8fb 52%,#eef9ff);border:1px solid #fff;box-shadow:var(--shadow);margin-bottom:16px}
+.hero:after{content:"";position:absolute;width:190px;height:190px;right:-60px;top:-80px;border-radius:50%;background:#ffe7a880}
+.eyebrow{display:inline-flex;padding:7px 10px;border-radius:999px;background:#fff;border:1px solid #e6e0ff;color:#715fe0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{position:relative;z-index:1;font:800 clamp(28px,5vw,43px)/1.08 "Plus Jakarta Sans";letter-spacing:-.045em;max-width:760px;margin:14px 0 9px}.hero p{position:relative;z-index:1;color:var(--muted);max-width:700px;margin:0;line-height:1.6;font-size:14px}
+.profile{display:flex;align-items:center;gap:15px;margin-top:22px;position:relative;z-index:1}.profile-photo{position:relative;width:70px;height:70px;flex:0 0 70px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 22px "Plus Jakarta Sans";background:linear-gradient(145deg,#7966ed,#b3a7ff);border:4px solid #fff;box-shadow:0 9px 24px #8f7cf52b}
+.online{position:absolute;right:1px;bottom:2px;width:17px;height:17px;border:3px solid #fff;border-radius:50%;background:#2fbb80}.profile h2{margin:0;font:800 19px "Plus Jakarta Sans"}.profile p{margin:4px 0 0;color:var(--muted);font-size:12px}.profile-badge{margin-left:auto;background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:14px;font-size:11px;font-weight:800;color:#6d6590}
+.tabs{display:flex;gap:8px;margin:0 0 16px}.tab{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 13px;color:var(--muted);font-weight:800;font-size:12px}.tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.section{padding:23px}.section-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}.section-title h2{font:800 18px "Plus Jakarta Sans";margin:0}.section-title p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.choice{border:1px solid var(--line);background:#fff;border-radius:18px;padding:15px;text-align:left;transition:.18s}.choice strong{display:block;font:800 13px "Plus Jakarta Sans"}.choice span{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}.choice.selected{border-color:var(--lav);background:var(--lavsoft);box-shadow:0 8px 22px #8f7cf51c}.choice .choice-icon{font-size:18px;margin-bottom:8px}
+.booking-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.calendar-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.month{font:800 14px "Plus Jakarta Sans"}.navs{display:flex;gap:6px}.icon{width:35px;height:35px;border-radius:11px;border:1px solid var(--line);background:#fff}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:19px}.date{border:1px solid transparent;background:#f8f6fb;border-radius:14px;padding:9px 3px;text-align:center}.date .dow{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase}.date .num{font-size:14px;font-weight:800}.date.selected{background:var(--ink);color:#fff}.date.selected .dow{color:#c9c3d0}
+.slot-title{font:800 13px "Plus Jakarta Sans";margin:0 0 10px}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slot{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:14px;font-size:12px;font-weight:800}.slot.selected{background:var(--lav);border-color:var(--lav);color:#fff}.slot.full{color:#b2acb7;background:#f6f4f7;text-decoration:line-through;cursor:not-allowed}
+.interviewer-card{padding:17px;border-radius:19px;background:linear-gradient(145deg,#fff,#f8f5ff);border:1px solid var(--line);height:100%}.interviewer-head{display:flex;align-items:center;gap:10px}.int-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue);font-weight:800}.int-name{font:800 13px "Plus Jakarta Sans"}.int-role{font-size:10px;color:var(--muted);margin-top:3px}.tiny-online{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;margin-left:4px}.info-row{padding:12px 0;border-bottom:1px dashed var(--line);font-size:11px}.info-row:last-child{border:0}.info-row b{display:block;font-size:12px;margin-bottom:3px}.primary,.secondary,.danger{width:100%;min-height:50px;border-radius:15px;font-weight:800;border:0}.primary{background:linear-gradient(135deg,var(--lav),#a899ff);color:#fff;box-shadow:0 10px 24px #8f7cf538}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff1f4;color:var(--red)}.mt8{margin-top:8px}.note{text-align:center;color:var(--muted);font-size:10px;line-height:1.45;margin:9px 3px 0}
+.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric{padding:17px;border-radius:19px;background:#fff;border:1px solid var(--line)}.metric .label{font-size:10px;color:var(--muted);font-weight:700}.metric .value{font:800 24px "Plus Jakarta Sans";margin-top:6px}.metric .trend{font-size:10px;color:var(--green);margin-top:4px;font-weight:700}
+.admin-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.list{display:grid;gap:9px}.person{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fff}.person-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800}.person-main{flex:1;min-width:0}.person-main strong{font-size:12px;display:block}.person-main span{font-size:10px;color:var(--muted)}.status{font-size:9px;font-weight:800;padding:6px 8px;border-radius:999px;background:var(--mint);color:#26785d}.remove{border:0;background:#fff1f4;color:var(--red);border-radius:9px;padding:7px 9px;font-size:10px;font-weight:800}
+.form{display:grid;gap:9px}.input,.select{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px;font-size:12px;outline:0}.input:focus,.select:focus{border-color:var(--lav);box-shadow:0 0 0 4px #8f7cf515}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:550px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:11px}.table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em}.pill{padding:5px 8px;border-radius:999px;font-size:9px;font-weight:800}.pill.interview{background:var(--lavsoft);color:#715fe0}.pill.consult{background:#fff0c7;color:#87651a}
+.modal-bg{position:fixed;inset:0;background:#201a2d66;backdrop-filter:blur(7px);display:none;align-items:flex-end;justify-content:center;padding:10px;z-index:20}.modal-bg.open{display:flex}.modal{width:min(100%,480px);background:#fff;border-radius:27px;padding:21px;box-shadow:0 25px 80px #201a2d44}.modal h3{font:800 18px "Plus Jakarta Sans";margin:0 0 7px}.modal p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 16px}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:#27222f;color:#fff;padding:12px 15px;border-radius:14px;font-size:12px;font-weight:800;z-index:40;transition:.25s;max-width:calc(100% - 24px);text-align:center}.toast.show{transform:translate(-50%,0)}
+.login{min-height:calc(100vh - 60px);display:grid;place-items:center}.login-card{width:min(100%,430px);padding:28px}.login-logo{width:55px;height:55px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--lav),#bbaeff);color:#fff;font-size:22px;margin-bottom:18px}.login h1{font:800 26px "Plus Jakarta Sans";letter-spacing:-.04em;margin:0 0 7px}.login p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 20px}.demo{background:#f8f6fb;border-radius:14px;padding:11px;font-size:10px;color:var(--muted);margin-top:10px}.demo b{color:var(--ink)}
+.footer{text-align:center;color:#99929f;font-size:10px;padding:18px}
+@media(max-width:900px){.booking-grid,.admin-layout{grid-template-columns:1fr}.admin-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{width:calc(100% - 16px);padding-top:8px}.hero{padding:21px 18px;border-radius:23px}.profile-photo{width:60px;height:60px;flex-basis:60px}.profile-badge{display:none}.section{padding:17px;border-radius:23px}.choice-grid{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,1fr)}.dates{gap:4px}.date{padding:8px 2px}.date .dow{font-size:8px}.date .num{font-size:13px}.admin-grid{gap:8px}.metric{padding:13px}.metric .value{font-size:21px}.modal-actions{grid-template-columns:1fr}.user-pill span:last-child{display:none}}
+@media(max-width:360px){.brand{font-size:13px}.brandmark{width:35px;height:35px}.hero h1{font-size:27px}.section{padding:14px}}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle"></h3><p id="modalText"></p><div class="modal-actions"><button class="secondary" id="modalCancel">Go back</button><button class="primary" id="modalConfirm"></button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const seed = {
+ interviewers:[
+  {id:1,name:"Aarav Reddy",role:"Senior Technical Interviewer",initials:"AR",color:"#b4e2ff",online:true,types:["Interview","Consultation"],availability:"Mon–Fri · 9:00 AM–5:30 PM",bookings:12},
+  {id:2,name:"Priya Nair",role:"Data & Analytics Interviewer",initials:"PN",color:"#ffc8df",online:true,types:["Interview"],availability:"Tue–Sat · 10:00 AM–6:00 PM",bookings:9},
+  {id:3,name:"Rahul Mehta",role:"Career Consultant",initials:"RM",color:"#b9f2dc",online:false,types:["Consultation"],availability:"Mon–Thu · 11:00 AM–7:00 PM",bookings:7}
+ ],
+ bookings:[
+  {name:"Ananya Sharma",interviewer:"Aarav Reddy",type:"Interview",date:"Aug 20, 2026",time:"10:30 AM",status:"Confirmed"},
+  {name:"Vikram Rao",interviewer:"Priya Nair",type:"Interview",date:"Aug 20, 2026",time:"2:30 PM",status:"Confirmed"},
+  {name:"Megha Singh",interviewer:"Aarav Reddy",type:"Consultation",date:"Aug 21, 2026",time:"11:30 AM",status:"Confirmed"},
+  {name:"Kiran Kumar",interviewer:"Rahul Mehta",type:"Consultation",date:"Aug 21, 2026",time:"4:00 PM",status:"Confirmed"}
+ ]
+};
+let data=JSON.parse(localStorage.getItem("schedulerV2")||JSON.stringify(seed));
+let user=null, currentView="user", selectedType="Interview", selectedInterviewer=data.interviewers[0], selectedDate=null, selectedTime=null, weekStart=new Date(2026,7,18);
+const slots=["09:30 AM","10:30 AM","11:30 AM","01:30 PM","02:30 PM","03:30 PM","04:30 PM","05:30 PM"];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("schedulerV2",JSON.stringify(data))}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(window.tt);window.tt=setTimeout(()=>$("toast").classList.remove("show"),3000)}
+function day(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function add(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function same(a,b){return a&&b&&a.toDateString()===b.toDateString()}
+function fmt(d){return new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(d)}
+function month(d){return new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"}).format(d)}
+function shell(body,active="user"){
+ $("app").innerHTML=`<header class="topbar"><div class="brand"><div class="brandmark">✦</div>Prashanth Connect</div><div class="user-pill"><div class="avatar-mini">${user?esc(user.initials):"KP"}</div><span>${user?esc(user.name):"Guest"}</span><button id="logout" style="border:0;background:none;font-size:11px;font-weight:800">Logout</button></div></header>${body}<div class="footer">Interview & consultation scheduling · Premium mobile-first experience</div>`;
+ $("logout").onclick=()=>{user=null;renderLogin()}
+}
+function renderLogin(){
+ currentView="login";
+ $("app").innerHTML=`<div class="login"><div class="card login-card"><div class="login-logo">✦</div><h1>Welcome back.</h1><p>Sign in to book an interview or connect with a career counsellor.</p><div class="form"><input class="input" id="loginName" placeholder="Your full name"><input class="input" id="loginEmail" type="email" placeholder="Email address"><button class="primary" id="loginBtn">Continue as user →</button><button class="secondary" id="adminBtn">Admin panel</button></div><div class="demo">Demo admin: <b>admin@prashanthconnect.com</b> · password <b>admin123</b></div></div></div>`;
+ $("loginBtn").onclick=()=>{let n=$("loginName").value.trim()||"Guest User";user={name:n,email:$("loginEmail").value||"guest@example.com",initials:n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase()};renderUser()}
+ $("adminBtn").onclick=()=>renderAdmin()
+}
+function renderUser(){
+ currentView="user";
+ const body=`<section class="hero"><span class="eyebrow">● Your primary contact</span><h1>Book the right conversation, at the right time.</h1><p>Kota Prashanth is your first point of contact. He can connect you with the right interviewer or counsellor based on your requirement and their availability.</p><div class="profile"><div class="profile-photo">KP<div class="online"></div></div><div><h2>Kota Prashanth</h2><p>Technical Career Counsellor &amp; Co-Ordinator</p></div><div class="profile-badge">● Available to coordinate</div></div></section>
+<div class="tabs"><button class="tab active">Book a slot</button><button class="tab" id="myBookings">My bookings</button></div>
+<section class="card section"><div class="section-title"><div><h2>What would you like to book?</h2><p>Choose the service and we'll show matching people and slots.</p></div></div>
+<div class="choice-grid"><button class="choice ${selectedType==="Interview"?"selected":""}" data-type="Interview"><div class="choice-icon">◈</div><strong>Technical Interview</strong><span>Interview with an available technical interviewer.</span></button><button class="choice ${selectedType==="Consultation"?"selected":""}" data-type="Consultation"><div class="choice-icon">✦</div><strong>Career Consultation</strong><span>1:1 guidance, career planning and counselling.</span></button></div>
+<div class="booking-grid"><div><div class="calendar-nav"><div class="month" id="monthLabel"></div><div class="navs"><button class="icon" id="prev">‹</button><button class="icon" id="next">›</button></div></div><div class="dates" id="dates"></div><h3 class="slot-title">Available times</h3><div class="slots" id="slots"></div></div>
+<div class="interviewer-card"><div class="interviewer-head"><div class="int-avatar" id="intAvatar"></div><div><div class="int-name" id="intName"></div><div class="int-role" id="intRole"></div></div></div><div class="info-row"><b>Availability</b><span id="intAvailability"></span></div><div class="info-row"><b>Session</b><span id="intSession"></span></div><div class="info-row"><b>Co-ordinator</b><span>Kota Prashanth</span></div><button class="primary mt8" id="confirm">Confirm booking →</button><p class="note">Your meeting link and confirmation will be shown after booking.</p></div></div></section>`;
+ shell(body);
+ document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{selectedType=b.dataset.type;selectedInterviewer=data.interviewers.find(x=>x.types.includes(selectedType))||data.interviewers[0];selectedTime=null;renderUser()});
+ $("myBookings").onclick=renderBookings;
+ $("prev").onclick=()=>{weekStart=add(weekStart,-7);renderDates()};
+ $("next").onclick=()=>{weekStart=add(weekStart,7);renderDates()};
+ $("confirm").onclick=confirmBooking;
+ renderDates();renderInterviewer();
+}
+function renderDates(){
+ $("monthLabel").textContent=month(weekStart);let w=$("dates");w.innerHTML="";
+ for(let i=0;i<7;i++){let d=add(weekStart,i),b=document.createElement("button");b.className="date"+(same(d,selectedDate)?" selected":"");b.innerHTML=`<span class="dow">${new Intl.DateTimeFormat(undefined,{weekday:"short"}).format(d)}</span><span class="num">${d.getDate()}</span>`;b.onclick=()=>{selectedDate=d;selectedTime=null;renderDates();renderSlots()};w.appendChild(b)}
+ renderSlots()
+}
+function renderSlots(){
+ let w=$("slots");w.innerHTML="";
+ slots.forEach(t=>{let b=document.createElement("button");let unavailable=data.bookings.some(x=>x.interviewer===selectedInterviewer.name&&x.date===fmt(selectedDate||weekStart)&&x.time===t);let full=["11:30 AM","03:30 PM"].includes(t)||unavailable;b.className="slot"+(t===selectedTime?" selected":"")+(full?" full":"");b.textContent=full?"Unavailable":t;b.disabled=full;if(!full)b.onclick=()=>{selectedTime=t;renderSlots()};w.appendChild(b)})
+}
+function renderInterviewer(){
+ selectedInterviewer=data.interviewers.find(x=>x.types.includes(selectedType))||data.interviewers[0];
+ $("intAvatar").textContent=selectedInterviewer.initials;$("intAvatar").style.background=selectedInterviewer.color;$("intName").innerHTML=esc(selectedInterviewer.name)+(selectedInterviewer.online?` <span class="tiny-online"></span>`:"");$("intRole").textContent=selectedInterviewer.role;$("intAvailability").textContent=selectedInterviewer.availability;$("intSession").textContent=selectedType==="Interview"?"Technical interview · 45 minutes":"Career consultation · 45 minutes"
+}
+function confirmBooking(){
+ if(!selectedDate||!selectedTime){toast("Please choose a date and time first.");return}
+ data.bookings.unshift({name:user.name,interviewer:selectedInterviewer.name,type:selectedType,date:fmt(selectedDate),time:selectedTime,status:"Confirmed"});selectedTime=null;save();toast(`Booked with ${selectedInterviewer.name} · ${fmt(selectedDate)} at ${selectedTime||"selected time"}`);setTimeout(renderBookings,700)
+}
+function renderBookings(){
+ let mine=data.bookings.filter(x=>x.name===user.name);
+ shell(`<section class="hero"><span class="eyebrow">Your schedule</span><h1>Your bookings.</h1><p>Review your upcoming interviews and consultations coordinated through Kota Prashanth.</p></section><section class="card section"><div class="section-title"><div><h2>Upcoming sessions</h2><p>${mine.length} booking${mine.length===1?"":"s"} on your account.</p></div><button class="secondary" id="backBook">Book another</button></div><div class="list">${mine.length?mine.map(x=>`<div class="person"><div class="person-avatar" style="background:${x.type==="Interview"?"#eeeaff":"#fff0c7"}">${x.type==="Interview"?"◈":"✦"}</div><div class="person-main"><strong>${esc(x.type)} · ${esc(x.interviewer)}</strong><span>${esc(x.date)} · ${esc(x.time)} · 45 min</span></div><span class="status">${esc(x.status)}</span></div>`).join(""):"<p style='color:var(--muted);font-size:12px'>No bookings yet.</p>"}</div></section>`);
+ $("backBook").onclick=renderUser
+}
+function renderAdmin(){
+ currentView="admin";
+ const total=data.bookings.length, interview=data.bookings.filter(x=>x.type==="Interview").length, consult=data.bookings.filter(x=>x.type==="Consultation").length;
+ shell(`<section class="hero"><span class="eyebrow">Admin workspace</span><h1>Manage your interview board.</h1><p>Add or remove interviewers, define their availability and monitor how bookings are distributed across interviews and consultations.</p><div class="profile"><div class="profile-photo">KP<div class="online"></div></div><div><h2>Kota Prashanth</h2><p>Technical Career Counsellor &amp; Co-Ordinator · Admin</p></div></div></section>
+<div class="admin-grid"><div class="metric"><div class="label">TOTAL BOOKINGS</div><div class="value">${total}</div><div class="trend">Live board</div></div><div class="metric"><div class="label">INTERVIEWS</div><div class="value">${interview}</div><div class="trend">Technical</div></div><div class="metric"><div class="label">CONSULTATIONS</div><div class="value">${consult}</div><div class="trend">Counselling</div></div><div class="metric"><div class="label">INTERVIEWERS</div><div class="value">${data.interviewers.length}</div><div class="trend">Active board</div></div></div>
+<div class="admin-layout"><section class="card section"><div class="section-title"><div><h2>Interviewer board</h2><p>Control who is visible to candidates and what they support.</p></div></div><div class="list" id="peopleList">${data.interviewers.map(i=>`<div class="person"><div class="person-avatar" style="background:${i.color}">${esc(i.initials)}</div><div class="person-main"><strong>${esc(i.name)}</strong><span>${esc(i.role)} · ${esc(i.availability)} · ${i.types.join(" + ")}</span></div><span class="status">${i.online?"Online":"Offline"}</span><button class="remove" data-remove="${i.id}">Remove</button></div>`).join("")}</div></section>
+<section class="card section"><div class="section-title"><div><h2>Add interviewer</h2><p>Make a new interviewer available for booking.</p></div></div><div class="form"><input class="input" id="newName" placeholder="Full name"><input class="input" id="newRole" placeholder="Designation"><input class="input" id="newAvailability" placeholder="Availability · e.g. Mon–Fri · 9 AM–5 PM"><select class="select" id="newType"><option>Interview</option><option>Consultation</option><option>Interview + Consultation</option></select><button class="primary" id="addPerson">Add to board →</button></div></section></div>
+<section class="card section" style="margin-top:16px"><div class="section-title"><div><h2>Booking activity</h2><p>Who is getting bookings and for what service.</p></div></div><div class="table-wrap"><table class="table"><thead><tr><th>Candidate</th><th>Interviewer</th><th>Type</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>${data.bookings.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.interviewer)}</td><td><span class="pill ${x.type==="Interview"?"interview":"consult"}">${esc(x.type)}</span></td><td>${esc(x.date)}</td><td>${esc(x.time)}</td><td>${esc(x.status)}</td></tr>`).join("")}</tbody></table></div></section>`);
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>removeInterviewer(+b.dataset.remove));
+ $("addPerson").onclick=addInterviewer
+}
+function addInterviewer(){
+ let name=$("newName").value.trim(),role=$("newRole").value.trim(),availability=$("newAvailability").value.trim(),type=$("newType").value;
+ if(!name||!role||!availability){toast("Please complete all interviewer fields.");return}
+ let initials=name.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+ let types=type==="Interview + Consultation"?["Interview","Consultation"]:[type];
+ data.interviewers.push({id:Date.now(),name,role,initials,color:["#b4e2ff","#ffc8df","#b9f2dc","#ffe7a8"][data.interviewers.length%4],online:true,types,availability,bookings:0});save();toast(`${name} added to the interviewer board.`);renderAdmin()
+}
+function removeInterviewer(id){let p=data.interviewers.find(x=>x.id===id);if(!p)return;openModal("Remove interviewer?",`${p.name} will no longer be offered for new bookings. Existing booking records remain visible.`,"Remove interviewer",()=>{data.interviewers=data.interviewers.filter(x=>x.id!==id);save();renderAdmin();toast(`${p.name} removed from the board.`)})}
+function openModal(title,text,confirm,action){$("modalTitle").textContent=title;$("modalText").textContent=text;$("modalConfirm").textContent=confirm;$("modalBg").classList.add("open");$("modalConfirm").onclick=()=>{action();$("modalBg").classList.remove("open")}}
+$("modalCancel").onclick=()=>$("modalBg").classList.remove("open");
+renderLogin();
+</script>
+</body>
+</html>
